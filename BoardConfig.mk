@@ -13,7 +13,9 @@ TARGET_BOOTLOADER_BOARD_NAME := hiphi
 
 # Kernel
 TARGET_KERNEL_CONFIG += \
-	vendor/ext_config/moto-waipio-hiphi.config
+	vendor/ext_config/moto-waipio-hiphi.config \
+	vendor/ext_config/moto-waipio-hiphic.config \
+	vendor/ext_config/moto-waipio-hiphid.config
 
 # Partitions
 BOARD_MOT_DP_GROUP_SIZE := 9659482112 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
