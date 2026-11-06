@@ -25,6 +25,7 @@ namespace implementation {
 
 // Supported fingerprint HAL version
 static const uint16_t kVersion = HARDWARE_MODULE_API_VERSION(2, 1);
+char prop_val[PROPERTY_VALUE_MAX];
 
 using RequestStatus = android::hardware::biometrics::fingerprint::V2_1::RequestStatus;
 
@@ -36,8 +37,13 @@ BiometricsFingerprint::BiometricsFingerprint() : mClientCallback(nullptr), mDevi
     if (!mDevice) {
         ALOGE("Can't open HAL module");
     } else {
-    ALOGI("Fingerprint HAL opened successfully. Signaling vendor script.");
-    property_set("vendor.hw.fingerprint.status", "ok");
+		property_get("ro.product.product.model", prop_val, "");
+		ALOGI("Fingerprint HAL opened successfully.");
+
+		if (strcmp(prop_val, "Motorola edge plus 5G UW") == 0) {
+			ALOGI("XT2201-4 identified. Signaling vendor script fingerprint HAL loaded.");
+			property_set("vendor.hw.fingerprint.status", "ok");
+		}
 	}
 }
 
