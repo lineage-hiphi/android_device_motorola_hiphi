@@ -14,6 +14,8 @@ $(call inherit-product, device/motorola/hiphi/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+LINEAGE_BUILDTYPE := lindroid
+
 PRODUCT_NAME := lineage_hiphi
 PRODUCT_DEVICE := hiphi
 PRODUCT_MANUFACTURER := motorola

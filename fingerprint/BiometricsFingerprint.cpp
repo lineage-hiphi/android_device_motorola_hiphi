@@ -37,14 +37,10 @@ BiometricsFingerprint::BiometricsFingerprint() : mClientCallback(nullptr), mDevi
     if (!mDevice) {
         ALOGE("Can't open HAL module");
     } else {
-		property_get("ro.product.product.model", prop_val, "");
 		ALOGI("Fingerprint HAL opened successfully.");
-
-		if (strcmp(prop_val, "Motorola edge plus 5G UW") == 0) {
-			ALOGI("XT2201-4 identified. Signaling vendor script fingerprint HAL loaded.");
-			property_set("vendor.hw.fingerprint.status", "ok");
-		}
-	}
+		ALOGI("Signaling vendor script fingerprint HAL loaded.");
+		property_set("vendor.hw.fingerprint.status", "ok");
+    }
 }
 
 BiometricsFingerprint::~BiometricsFingerprint() {
