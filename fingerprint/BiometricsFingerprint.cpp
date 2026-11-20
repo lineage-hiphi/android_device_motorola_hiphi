@@ -37,9 +37,15 @@ BiometricsFingerprint::BiometricsFingerprint() : mClientCallback(nullptr), mDevi
     if (!mDevice) {
         ALOGE("Can't open HAL module");
     } else {
-		ALOGI("Fingerprint HAL opened successfully.");
-		ALOGI("Signaling vendor script fingerprint HAL loaded.");
-		property_set("vendor.hw.fingerprint.status", "ok");
+        ALOGI("Fingerprint HAL opened successfully.");
+        // Only set the prop manually if Goodix hardware is active and the prop isn't already set
+        if (access("/dev/goodix_fp", F_OK) == 0) {
+            char current_status[PROPERTY_VALUE_MAX] = {0};
+            if (property_get("vendor.hw.fingerprint.status", current_status, "") <= 0) {
+                ALOGI("Goodix sensor detected; signaling vendor script fingerprint HAL loaded.");
+                property_set("vendor.hw.fingerprint.status", "ok");
+            }
+        }
     }
 }
 
