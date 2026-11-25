@@ -1,0 +1,34 @@
+#! /bin/sh
+#
+#Copyright (c) 2021 Qualcomm Technologies, Inc.
+#All Rights Reserved.
+#Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+service thermal-engine /vendor/bin/thermal-engine-v2 -d \
+    -c ${vendor.qcom.thermalcfg:-/vendor/etc/thermal-engine.conf}
+	class main
+	user root
+	group root system oem_2907
+	socket thermal-send-client stream 0660 system oem_2907
+	socket thermal-recv-client stream 0660 system oem_2907
+	socket thermal-recv-passive-client stream 0660 system oem_2907
+	socket thermal-send-rule stream 0660 system oem_2907
+
+on property:sys.boot_completed=1
+	setprop vendor.boot_completed ${sys.boot_completed}
+    setprop vendor.thermal.restart 1
+
+on property:vendor.thermal.perf="cool"
+    setprop vendor.qcom.thermalcfg /vendor/etc/thermal-engine.conf
+    write /dev/kmsg "ThermalTile-RC: Switched to COOL profile"
+    setprop vendor.thermal.restart 1
+
+on property:vendor.thermal.perf="perf"
+    setprop vendor.qcom.thermalcfg /vendor/etc/thermal-engine-hiphi.conf
+    write /dev/kmsg "ThermalTile-RC: Switched to PERF profile"
+    setprop vendor.thermal.restart 1
+
+# Restart hook execution
+on property:vendor.thermal.restart=1
+    restart thermal-engine
+    setprop vendor.thermal.restart 0

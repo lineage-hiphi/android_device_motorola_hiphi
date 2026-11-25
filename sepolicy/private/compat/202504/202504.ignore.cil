@@ -1,0 +1,6 @@
+(type new_objects)
+(typeattribute new_objects)
+(typeattributeset new_objects
+  ( new_objects
+    vendor_thermal_profile_prop
+  ))

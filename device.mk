@@ -86,6 +86,15 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
+# Thermal engine custom rc file to select thermal profiles with vendor.thermal.perf (options "cool" and "perf")
+# overrides the file from vendor/motorola/sm8475-common
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init_thermal-engine-v2.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init_thermal-engine-v2.rc
+
+# ThermalTile quicktile thermal profile switcher
+PRODUCT_PACKAGES += \
+    ThermalTile
+    
 # VINTF
 ODM_MANIFEST_SKUS +=  dn dnp n np
 ODM_MANIFEST_DN_FILES := \
