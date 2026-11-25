@@ -28,3 +28,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct="hiphi_g" \
     BuildDesc="hiphi_g-user 14 U1SHS34.1-177-8-3 0be4e-aae78 release-keys" \
     BuildFingerprint="motorola/hiphi_g/hiphi:14/U1SHS34.1-177-8-3/0be4e-aae78:user/release-keys"
+
+# VINTF override for linux configs
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
